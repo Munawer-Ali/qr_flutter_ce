@@ -11,9 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 void main() {
-  testWidgets('QrImageView generates correct image', (
-    tester,
-  ) async {
+  testWidgets('QrImageView generates correct image', (tester) async {
     final qrImage = MaterialApp(
       home: Center(
         child: RepaintBoundary(
@@ -33,59 +31,57 @@ void main() {
     );
   });
 
-  testWidgets(
-    'QrImageView generates correct image with eye style',
-    (tester) async {
-      final qrImage = MaterialApp(
-        home: Center(
-          child: RepaintBoundary(
-            child: QrImageView(
-              data: 'This is a test image',
-              version: QrVersions.auto,
-              gapless: true,
-              errorCorrectionLevel: QrErrorCorrectLevel.low,
-              eyeStyle: const QrEyeStyle(
-                eyeShape: QrEyeShape.circle,
-                color: Colors.green,
-              ),
+  testWidgets('QrImageView generates correct image with eye style', (
+    tester,
+  ) async {
+    final qrImage = MaterialApp(
+      home: Center(
+        child: RepaintBoundary(
+          child: QrImageView(
+            data: 'This is a test image',
+            version: QrVersions.auto,
+            gapless: true,
+            errorCorrectionLevel: QrErrorCorrectLevel.low,
+            eyeStyle: const QrEyeStyle(
+              eyeShape: QrEyeShape.circle,
+              color: Colors.green,
             ),
           ),
         ),
-      );
-      await tester.pumpWidget(qrImage);
-      await expectLater(
-        find.byType(QrImageView),
-        matchesGoldenFile('./.golden/qr_image_eye_styled_golden.png'),
-      );
-    },
-  );
+      ),
+    );
+    await tester.pumpWidget(qrImage);
+    await expectLater(
+      find.byType(QrImageView),
+      matchesGoldenFile('./.golden/qr_image_eye_styled_golden.png'),
+    );
+  });
 
-  testWidgets(
-    'QrImageView generates correct image with data module style',
-    (tester) async {
-      final qrImage = MaterialApp(
-        home: Center(
-          child: RepaintBoundary(
-            child: QrImageView(
-              data: 'This is a test image',
-              version: QrVersions.auto,
-              gapless: true,
-              errorCorrectionLevel: QrErrorCorrectLevel.low,
-              dataModuleStyle: const QrDataModuleStyle(
-                dataModuleShape: QrDataModuleShape.circle,
-                color: Colors.blue,
-              ),
+  testWidgets('QrImageView generates correct image with data module style', (
+    tester,
+  ) async {
+    final qrImage = MaterialApp(
+      home: Center(
+        child: RepaintBoundary(
+          child: QrImageView(
+            data: 'This is a test image',
+            version: QrVersions.auto,
+            gapless: true,
+            errorCorrectionLevel: QrErrorCorrectLevel.low,
+            dataModuleStyle: const QrDataModuleStyle(
+              dataModuleShape: QrDataModuleShape.circle,
+              color: Colors.blue,
             ),
           ),
         ),
-      );
-      await tester.pumpWidget(qrImage);
-      await expectLater(
-        find.byType(QrImageView),
-        matchesGoldenFile('./.golden/qr_image_data_module_styled_golden.png'),
-      );
-    },
-  );
+      ),
+    );
+    await tester.pumpWidget(qrImage);
+    await expectLater(
+      find.byType(QrImageView),
+      matchesGoldenFile('./.golden/qr_image_data_module_styled_golden.png'),
+    );
+  });
 
   testWidgets(
     'QrImageView generates correct image with eye and data module sytle',
@@ -154,35 +150,32 @@ void main() {
     },
   );
 
-  testWidgets(
-    'QrImageView generates correct image with logo',
-    (tester) async {
-      await pumpWidgetWithImages(
-        tester,
-        MaterialApp(
-          home: Center(
-            child: RepaintBoundary(
-              child: QrImageView(
-                data: 'This is a a qr code with a logo',
-                version: QrVersions.auto,
-                gapless: true,
-                errorCorrectionLevel: QrErrorCorrectLevel.low,
-                embeddedImage: FileImage(File('test/.images/logo_yakka.png')),
-              ),
+  testWidgets('QrImageView generates correct image with logo', (tester) async {
+    await pumpWidgetWithImages(
+      tester,
+      MaterialApp(
+        home: Center(
+          child: RepaintBoundary(
+            child: QrImageView(
+              data: 'This is a a qr code with a logo',
+              version: QrVersions.auto,
+              gapless: true,
+              errorCorrectionLevel: QrErrorCorrectLevel.low,
+              embeddedImage: FileImage(File('test/.images/logo_yakka.png')),
             ),
           ),
         ),
-        <String>['test/.images/logo_yakka.png'],
-      );
+      ),
+      <String>['test/.images/logo_yakka.png'],
+    );
 
-      await tester.pumpAndSettle();
+    await tester.pumpAndSettle();
 
-      await expectLater(
-        find.byType(QrImageView),
-        matchesGoldenFile('./.golden/qr_image_logo_golden.png'),
-      );
-    },
-  );
+    await expectLater(
+      find.byType(QrImageView),
+      matchesGoldenFile('./.golden/qr_image_logo_golden.png'),
+    );
+  });
 }
 
 /// Pre-cache images to make sure they show up in golden tests.
