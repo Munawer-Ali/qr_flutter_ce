@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qr_flutter/qr_flutter.dart';
+import 'package:qr_flutter_ce/qr_flutter.dart';
 
 void main() {
   testWidgets('embedded image stays visible when the parent rebuilds',

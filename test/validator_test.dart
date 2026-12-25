@@ -4,7 +4,7 @@
  * See LICENSE for distribution and usage details.
  */
 import 'package:flutter_test/flutter_test.dart';
-import 'package:qr_flutter/qr_flutter.dart';
+import 'package:qr_flutter_ce/qr_flutter.dart';
 
 void main() {
   test('QrValidator picks the smallest version that fits', () {

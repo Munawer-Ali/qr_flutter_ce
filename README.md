@@ -1,12 +1,31 @@
-<img src="https://storage.googleapis.com/product-logos/logo_qr_flutter.png" align="center" width="200">
+# qr_flutter_ce
 
-QR.Flutter is a Flutter library for simple and fast QR code rendering via a Widget or custom painter.
+A maintained fork of [qr_flutter](https://pub.dev/packages/qr_flutter). The original has not had a release since May 2023 and still depends on `qr` 3.x, which clashes with packages like `printing` that moved on. This fork keeps the same API, so switching takes two lines.
 
-# Need help?
+All credit for the original library goes to Luke Freeman and the [QR.Flutter authors](https://github.com/theyakka/qr.flutter).
 
-Please do not submit an issue for a "How do i ..?" or "What is the deal with ..?" type question. They will pretty much be closed instantly. If you have questions, please ask them on the Discussions board or on Stack Overflow. They will get answered there.
+## Switching from qr_flutter
 
-Using issues creates a large amount of noise and results in real issues getting fixed slower.
+```yaml
+dependencies:
+  qr_flutter_ce: ^5.0.0
+```
+
+```dart
+import 'package:qr_flutter_ce/qr_flutter.dart';
+```
+
+If you used `QrErrorCorrectLevel.L / M / Q / H`, rename them to `.low / .medium / .quartile / .high` (this comes from `qr` 4.0). See the [changelog](CHANGELOG.md) for everything that changed.
+
+## What's fixed in this fork
+
+- Works with `qr` 4.x (no more version conflicts with `printing` etc.)
+- Logo cutout (`safeArea`), rounded eyes and modules, gradients - merged upstream years ago but never released
+- Embedded image no longer flickers or disappears on rebuild
+- `errorStateBuilder` shows correctly for data that is too long
+- Round logos are clipped properly
+
+Found a bug? [Open an issue](https://github.com/Munawer-Ali/qr_flutter_ce/issues).
 
 # Features
 - Null safety
@@ -21,35 +40,20 @@ Using issues creates a large amount of noise and results in real issues getting 
 
 # Installing
 
-**Version compatibility**: 4.0.0+ supports null safety and requires a version of Flutter that is compatible.
-If you're using an incompatible version of flutter, please use a 3.x version of this library.
-
-You should add the following to your `pubspec.yaml` file:
+Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  qr_flutter: ^5.0.0
+  qr_flutter_ce: ^5.0.0
 ```
 
-**Note**: If you're using the Flutter `master` channel, if you encounter build issues, or want to try the latest and greatest then you should use the `master` branch and not a specific release version. To do so, use the following configuration in your `pubspec.yaml`:
- 
-```yaml
-dependencies:
-  qr_flutter:
-    git:
-      url: https://github.com/theyakka/qr.flutter
-```
-
-Keep in mind the `master` branch could be unstable.
-
-After adding the dependency to your `pubspec.yaml` you can run: `flutter packages get` or update your packages using
-your IDE.
+Requires Dart 3.11 / Flutter 3.41 or newer.
 
 # Getting started
 To start, import the dependency in your code:
 
 ```dart
-import 'package:qr_flutter/qr_flutter.dart';
+import 'package:qr_flutter_ce/qr_flutter.dart';
 ```
 
 Next, to render a basic QR code you can use the following code (or something like it):

@@ -1,4 +1,13 @@
 # 5.0.0
+First release as `qr_flutter_ce`, a maintained fork of `qr_flutter` 4.1.0.
+
+- Ships everything that was merged on the original repo after 4.1.0 but never published: `safeArea` cutout behind the embedded image, `borderRadius` for eyes and data modules, `roundedOutsideCorners`, `gradient`, `embeddedImageShape`.
+- Embedded image no longer disappears when the parent widget rebuilds, and the QR code shows right away while the image is loading instead of an empty box.
+- Fixed "Future already completed" with multi-frame embedded images.
+- `QrPainter.shouldRepaint` now also checks `gradient` and colors.
+- Embedded image is clipped to the circle / rounded square when `embeddedImageShape` is set.
+- `padding` accepts any `EdgeInsetsGeometry` (#231 by @andrewse02).
+- Removed a leftover debug print (#220 by @khemmachattk).
 - Bump `qr` dependency (from `^3.0.1` to `^4.0.0`). Requires Dart 3.11 / Flutter 3.41.
 - **BREAKING**: `errorCorrectionLevel` on `QrImageView`, `QrPainter` and `QrValidator.validate` is now a `QrErrorCorrectLevel` enum instead of an `int`. Replace `QrErrorCorrectLevel.L`, `.M`, `.Q` and `.H` with `.low`, `.medium`, `.quartile` and `.high`.
 - **BREAKING**: `package:qr` 4.0.0 is re-exported, so its API changes apply to code that builds a `QrCode` itself (e.g. for `QrImageView.withQr`). Use `QrCode(payload: QrPayload.fromString(data))` instead of `QrCode.fromData(data: data)`. `qr`'s new `QrValidationResult` is hidden in favour of the existing one from this package.

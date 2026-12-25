@@ -1,9 +1,15 @@
-name: qr_flutter
+name: qr_flutter_ce
 description: >
-  QR.Flutter is a Flutter library for simple and fast QR code rendering via a
-  Widget or custom painter.
+  Maintained fork of qr_flutter. Fast QR code rendering via a widget or custom
+  painter, with logo cutouts, rounded styles and gradients.
 version: 5.0.0
-homepage: https://github.com/theyakka/qr.flutter
+repository: https://github.com/Munawer-Ali/qr_flutter_ce
+issue_tracker: https://github.com/Munawer-Ali/qr_flutter_ce/issues
+topics:
+  - qr
+  - qrcode
+  - qr-code
+  - widget
 
 environment:
   sdk: ^3.11.0

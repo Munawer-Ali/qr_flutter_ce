@@ -5,7 +5,7 @@
  */
 
 import 'package:flutter/material.dart';
-import 'package:qr_flutter/qr_flutter.dart';
+import 'package:qr_flutter_ce/qr_flutter.dart';
 
 /// This is the screen that you'll see when the app starts
 class MainScreen extends StatefulWidget {
