@@ -4,7 +4,6 @@
  * See LICENSE for distribution and usage details.
  */
 
-import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -35,20 +34,18 @@ class QrImageView extends StatefulWidget {
     this.embeddedImage,
     this.embeddedImageStyle = const QrEmbeddedImageStyle(),
     this.semanticsLabel = 'qr code',
-    this.eyeStyle = const QrEyeStyle(
-      eyeShape: QrEyeShape.square,
-    ),
+    this.eyeStyle = const QrEyeStyle(eyeShape: QrEyeShape.square),
     this.dataModuleStyle = const QrDataModuleStyle(
       dataModuleShape: QrDataModuleShape.square,
     ),
     this.embeddedImageEmitsError = false,
     this.gradient,
   }) : assert(
-        QrVersions.isSupportedVersion(version),
-        'QR code version $version is not supported',
-        ),
-        _data = data,
-        _qrCode = null;
+         QrVersions.isSupportedVersion(version),
+         'QR code version $version is not supported',
+       ),
+       _data = data,
+       _qrCode = null;
 
   /// Create a new QR code using the [QrCode] data and the passed options (or
   /// using the default options).
@@ -79,11 +76,11 @@ class QrImageView extends StatefulWidget {
     this.embeddedImageEmitsError = false,
     this.gradient,
   }) : assert(
-        QrVersions.isSupportedVersion(version),
-        'QR code version $version is not supported',
-        ),
-        _data = null,
-        _qrCode = qr;
+         QrVersions.isSupportedVersion(version),
+         'QR code version $version is not supported',
+       ),
+       _data = null,
+       _qrCode = qr;
 
   // The data passed to the widget
   final String? _data;
@@ -166,6 +163,70 @@ class _QrImageViewState extends State<QrImageView> {
   /// The current validation status.
   late QrValidationResult _validationResult;
 
+  ImageStream? _imageStream;
+  ImageStreamListener? _imageListener;
+  ui.Image? _embeddedImage;
+  Object? _embeddedImageError;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _resolveEmbeddedImage();
+  }
+
+  @override
+  void didUpdateWidget(QrImageView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.embeddedImage != widget.embeddedImage) {
+      _resolveEmbeddedImage();
+    }
+  }
+
+  @override
+  void dispose() {
+    _stopListening();
+    super.dispose();
+  }
+
+  void _resolveEmbeddedImage() {
+    final provider = widget.embeddedImage;
+    if (provider == null) {
+      _stopListening();
+      _embeddedImage = null;
+      _embeddedImageError = null;
+      return;
+    }
+    final stream = provider.resolve(createLocalImageConfiguration(context));
+    if (stream.key == _imageStream?.key) {
+      return;
+    }
+    _stopListening();
+    _embeddedImage = null;
+    _embeddedImageError = null;
+    _imageListener = ImageStreamListener(
+      (info, _) {
+        if (!mounted) return;
+        setState(() {
+          _embeddedImage = info.image;
+          _embeddedImageError = null;
+        });
+      },
+      onError: (error, _) {
+        if (!mounted) return;
+        setState(() => _embeddedImageError = error);
+      },
+    );
+    _imageStream = stream..addListener(_imageListener!);
+  }
+
+  void _stopListening() {
+    if (_imageListener != null) {
+      _imageStream?.removeListener(_imageListener!);
+    }
+    _imageStream = null;
+    _imageListener = null;
+  }
+
   @override
   Widget build(BuildContext context) {
     if (widget._data != null) {
@@ -177,41 +238,27 @@ class _QrImageViewState extends State<QrImageView> {
       _qr = _validationResult.isValid ? _validationResult.qrCode : null;
     } else if (widget._qrCode != null) {
       _qr = widget._qrCode;
-      _validationResult =
-          QrValidationResult(status: QrValidationStatus.valid, qrCode: _qr);
+      _validationResult = QrValidationResult(
+        status: QrValidationStatus.valid,
+        qrCode: _qr,
+      );
     }
     return LayoutBuilder(
       builder: (context, constraints) {
-        // validation failed, show an error state widget if builder is present.
         if (!_validationResult.isValid) {
           return _errorWidget(context, constraints, _validationResult.error);
         }
-        // no error, build the regular widget
-        final widgetSize =
-            widget.size ?? constraints.biggest.shortestSide;
-        if (widget.embeddedImage != null) {
-          // if requesting to embed an image then we need to load via a
-          // FutureBuilder because the image provider will be async.
-          return FutureBuilder<ui.Image>(
-            future: _loadQrImage(context, widget.embeddedImageStyle),
-            builder: (ctx, snapshot) {
-              if (snapshot.error != null) {
-                debugPrint('snapshot error: ${snapshot.error}');
-                return widget.embeddedImageEmitsError
-                    ? _errorWidget(context, constraints, snapshot.error)
-                    : _qrWidget(null, widgetSize);
-              }
-              if (snapshot.hasData) {
-                final loadedImage = snapshot.data;
-                return _qrWidget(loadedImage, widgetSize);
-              } else {
-                return Container();
-              }
-            },
-          );
-        } else {
-          return _qrWidget(null, widgetSize);
+        final widgetSize = widget.size ?? constraints.biggest.shortestSide;
+        if (widget.embeddedImage != null && _embeddedImageError != null) {
+          debugPrint('[QR] embedded image error: $_embeddedImageError');
+          if (widget.embeddedImageEmitsError) {
+            return _errorWidget(context, constraints, _embeddedImageError);
+          }
         }
+        return _qrWidget(
+          widget.embeddedImage == null ? null : _embeddedImage,
+          widgetSize,
+        );
       },
     );
   }
@@ -226,7 +273,7 @@ class _QrImageViewState extends State<QrImageView> {
       embeddedImage: image,
       eyeStyle: widget.eyeStyle,
       dataModuleStyle: widget.dataModuleStyle,
-      gradient: widget.gradient
+      gradient: widget.gradient,
     );
     return _QrContentView(
       edgeLength: edgeLength,
@@ -255,36 +302,6 @@ class _QrImageViewState extends State<QrImageView> {
       semanticsLabel: widget.semanticsLabel,
       child: errorWidget,
     );
-  }
-
-  late ImageStreamListener streamListener;
-
-  Future<ui.Image> _loadQrImage(
-    BuildContext buildContext,
-    QrEmbeddedImageStyle? style,
-  ) {
-    if (style != null) {}
-
-    final mq = MediaQuery.of(buildContext);
-    final completer = Completer<ui.Image>();
-    final stream = widget.embeddedImage!.resolve(
-      ImageConfiguration(
-        devicePixelRatio: mq.devicePixelRatio,
-      ),
-    );
-
-    streamListener = ImageStreamListener(
-      (info, err) {
-        stream.removeListener(streamListener);
-        completer.complete(info.image);
-      },
-      onError: (err, _) {
-        stream.removeListener(streamListener);
-        completer.completeError(err);
-      },
-    );
-    stream.addListener(streamListener);
-    return completer.future;
   }
 }
 
@@ -325,10 +342,7 @@ class _QrContentView extends StatelessWidget {
         width: edgeLength,
         height: edgeLength,
         color: backgroundColor,
-        child: Padding(
-          padding: padding!,
-          child: child,
-        ),
+        child: Padding(padding: padding!, child: child),
       ),
     );
   }
