@@ -8,7 +8,7 @@ All credit for the original library goes to Luke Freeman and the [QR.Flutter aut
 
 ```yaml
 dependencies:
-  qr_flutter_ce: ^5.0.0
+  qr_flutter_ce: ^5.0.1
 ```
 
 ```dart
@@ -44,7 +44,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  qr_flutter_ce: ^5.0.0
+  qr_flutter_ce: ^5.0.1
 ```
 
 Requires Dart 3.11 / Flutter 3.41 or newer.
@@ -203,3 +203,17 @@ For author/contributor information, see the `AUTHORS` file.
 ## License
 
 QR.Flutter is released under a BSD-3 license. See `LICENSE` for details.
+
+## FAQ
+
+**Is qr_flutter still maintained?**
+The original `qr_flutter` package has not had a release in a long time and many issues and pull requests are still open. `qr_flutter_ce` is a maintained fork that keeps the same API and gets regular updates.
+
+**How do I migrate from qr_flutter to qr_flutter_ce?**
+Change the dependency in `pubspec.yaml` to `qr_flutter_ce` and replace `package:qr_flutter/` with `package:qr_flutter_ce/` in your imports. That's it.
+
+**qr_flutter version conflict with qr / printing?**
+`qr_flutter` 4.1.0 pins `qr: ^3.0.1`, so it can't be used with packages that depend on `qr` 4.x (for example newer `printing` versions). `qr_flutter_ce` uses `qr: ^4.0.0`, which fixes the conflict.
+
+**Where do I report bugs?**
+On the [qr_flutter_ce issue tracker](https://github.com/Munawer-Ali/qr_flutter_ce/issues).

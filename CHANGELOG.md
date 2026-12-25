@@ -1,3 +1,6 @@
+# 5.0.1
+- README: migration guide and FAQ.
+
 # 5.0.0
 First release as `qr_flutter_ce`, a maintained fork of `qr_flutter` 4.1.0.
 
