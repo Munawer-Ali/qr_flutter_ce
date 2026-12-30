@@ -2,13 +2,14 @@ name: qr_flutter_ce
 description: >
   Maintained fork of qr_flutter. Fast QR code rendering via a widget or custom
   painter, with logo cutouts, rounded styles and gradients.
-version: 5.0.2
+version: 5.0.3
 repository: https://github.com/Munawer-Ali/qr_flutter_ce
 issue_tracker: https://github.com/Munawer-Ali/qr_flutter_ce/issues
 topics:
   - qr
   - qrcode
   - qr-code
+  - barcode
   - widget
 
 environment:
@@ -26,3 +27,7 @@ dev_dependencies:
 
 flutter:
   uses-material-design: false
+
+screenshots:
+  - description: 'QR codes with classic, rounded and soft-corner styles'
+    path: screenshots/qr_flutter.png

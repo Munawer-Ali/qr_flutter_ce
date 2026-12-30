@@ -4,11 +4,13 @@ A maintained fork of [qr_flutter](https://pub.dev/packages/qr_flutter). The orig
 
 All credit for the original library goes to Luke Freeman and the [QR.Flutter authors](https://github.com/theyakka/qr.flutter).
 
+<img src="https://raw.githubusercontent.com/Munawer-Ali/qr_flutter_ce/main/screenshots/qr_flutter.png" width="360" alt="QR codes with classic, rounded and soft-corner styles" />
+
 ## Switching from qr_flutter
 
 ```yaml
 dependencies:
-  qr_flutter_ce: ^5.0.1
+  qr_flutter_ce: ^5.0.3
 ```
 
 ```dart
@@ -44,7 +46,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  qr_flutter_ce: ^5.0.1
+  qr_flutter_ce: ^5.0.3
 ```
 
 Requires Dart 3.11 / Flutter 3.41 or newer.
