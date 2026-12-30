@@ -7,8 +7,8 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:qr/qr.dart' hide QrValidationResult;
 
 import 'errors.dart';
